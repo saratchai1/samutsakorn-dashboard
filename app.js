@@ -24,11 +24,6 @@ const els = {
   month: $("#monthSelect"),
   factory: $("#factorySelect"),
   type: $("#typeSelect"),
-  verdictPanel: $("#verdictPanel"),
-  verdictTitle: $("#verdictTitle"),
-  verdictCopy: $("#verdictCopy"),
-  gaugeFill: $("#gaugeFill"),
-  gaugeText: $("#gaugeText"),
   kpiIn: $("#kpiIn"),
   kpiOut: $("#kpiOut"),
   kpiDiff: $("#kpiDiff"),
@@ -129,26 +124,10 @@ function completeRows(rows) {
 
 function renderSummary(rows) {
   const complete = completeRows(rows);
-  const abnormal = complete.filter((row) => row.status === "ผิดปกติ").length;
-  const watch = complete.filter((row) => row.status === "ตรวจสอบ").length;
-  const incomplete = rows.filter((row) => row.status === "ข้อมูลไม่ครบ").length;
   const inSum = sum(complete, "water_in");
   const outSum = sum(complete, "wastewater");
   const ratio = inSum ? outSum / inSum : null;
 
-  els.verdictPanel.className = `verdict-panel ${abnormal ? "alert" : watch || incomplete ? "watch" : "ok"}`;
-  if (abnormal) {
-    els.verdictTitle.textContent = `พบ ${abnormal} รายการที่น้ำทิ้งมากกว่าน้ำดี`;
-    els.verdictCopy.textContent = "รายการดังกล่าวเป็นผลจากข้อมูลมิเตอร์ในชุดข้อมูลนี้ ควรตรวจสอบความครบถ้วนและสถานะมิเตอร์ก่อนนำไปใช้ประกอบการตัดสินใจ";
-  } else {
-    els.verdictTitle.textContent = "สรุปข้อมูลน้ำดีและน้ำทิ้งจากมิเตอร์";
-    els.verdictCopy.textContent = "Dashboard นี้แสดงผลรวมรายเดือนจากข้อมูลมิเตอร์ แยกตามโรงงาน ประเภทน้ำ จุดมิเตอร์ และสถานะข้อมูล";
-  }
-  if (incomplete) {
-    els.verdictCopy.textContent += ` มี ${incomplete} รายการที่มีข้อมูลเพียงฝั่งเดียวและถูกจัดเป็นข้อมูลไม่ครบ`;
-  }
-
-  setTopGauge(ratio);
   renderGauge(els.ratioGauge, ratio, "Wastewater / Water In");
 }
 
@@ -331,14 +310,6 @@ function renderQuality() {
       <td>${fmt.format(row.volume)}</td><td>${fmt.format(row.records)}</td><td>${fmt.format(row.alarms)}</td>
     </tr>
   `).join("");
-}
-
-function setTopGauge(ratio) {
-  const dash = 251;
-  const value = ratio == null ? 0 : Math.min(ratio, 1.15);
-  els.gaugeFill.style.strokeDashoffset = `${dash - Math.min(value, 1) * dash}`;
-  els.gaugeFill.style.stroke = ratio == null ? "#94A3B8" : ratio > 1 ? ALERT : ratio >= 0.9 ? WATCH : OK;
-  els.gaugeText.textContent = ratio == null ? "-" : pct.format(ratio);
 }
 
 function renderGauge(node, ratio, caption) {
