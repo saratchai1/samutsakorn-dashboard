@@ -1,6 +1,6 @@
-/* SSK water-meter update: source SSK_water_meter_261119.xlsx (1,856 records; 13 meters)
+/* SSK water-meter update: source SSK_water_meter_261221.xlsx (2,166 selected records; 13 meters)
  * Maintains historical dashboard method: monthly volume = SUM(decode_usage).
- * Source contains 2026-09-15 to 2026-11-19; Sep and Nov are partial.
+ * Selected 2026-09-15 to 2026-11-30; Sep is partial. Excluded 578 December readings.
  * VR Food wastewater is an explicitly labelled 45% estimate; not observed.
  * Monthly alarms count readings with any decode_al_* flag, not unique incidents.
  * Device-to-factory mappings P2, P3 and P10 follow the previously verified dashboard.
@@ -147,68 +147,68 @@
   },
   "2026-11": {
     "P1": [
-      1567,
-      38,
-      31
+      2573,
+      60,
+      50
     ],
     "P2": [
-      12248,
-      38,
+      19220,
+      60,
       0
     ],
     "P3": [
-      53,
-      75,
+      90,
+      120,
       2
     ],
     "P4": [
-      404,
-      71,
-      34
+      626,
+      116,
+      72
     ],
     "P5": [
-      1558,
-      13,
-      0
-    ],
-    "P6": [
-      1627,
-      75,
-      29
-    ],
-    "P7": [
-      468,
-      38,
-      0
-    ],
-    "P8": [
-      1720,
-      24,
-      0
-    ],
-    "P9": [
-      3459,
-      38,
-      0
-    ],
-    "P10": [
-      17625,
+      1598,
       14,
       0
     ],
+    "P6": [
+      2457,
+      120,
+      45
+    ],
+    "P7": [
+      662,
+      59,
+      3
+    ],
+    "P8": [
+      2600,
+      40,
+      0
+    ],
+    "P9": [
+      5048,
+      58,
+      0
+    ],
+    "P10": [
+      26262,
+      20,
+      0
+    ],
     "P11": [
-      498,
-      38,
-      31
+      747,
+      60,
+      49
     ],
     "P12": [
-      6740,
-      38,
+      10643,
+      60,
       0
     ],
     "P13": [
-      258,
-      37,
+      369,
+      60,
       3
     ]
   }
@@ -328,20 +328,20 @@
     ]
   },
   "2026-11": {
-    "source_rows": 537,
+    "source_rows": 847,
     "source_date_min": "2026-11-01T00:36:28+07:00",
-    "source_date_max": "2026-11-19T18:51:31+07:00",
-    "observed_days": 19,
-    "is_partial_month": true,
-    "alarm_records": 130,
+    "source_date_max": "2026-11-30T23:27:15+07:00",
+    "observed_days": 30,
+    "is_partial_month": false,
+    "alarm_records": 224,
     "meter_gap_points": [
       "P5",
       "P8",
       "P10"
     ],
     "notes": [
-      "ข้อมูลถึงวันที่ 19 พ.ย. ไม่ใช่ปริมาณน้ำตลอดเดือน",
-      "P5 และ P10 มีช่วงวันที่ไม่ส่งข้อมูลครบ"
+      "มีข้อมูลวันที่ 1–30 พ.ย. แต่บางจุดส่งข้อมูลไม่ครบทุกวัน",
+      "P5 มีข้อมูล 11 วัน P8 มีข้อมูล 25 วัน และ P10 มีข้อมูล 16 วัน"
     ]
   }
 };
@@ -399,7 +399,7 @@
         points: factoryRows.filter((row) => !row.estimated).map((row) => row.point),
         wastewater_estimated: factory === "VR Food",
         is_partial_month: audit.is_partial_month,
-        source_file: "SSK_water_meter_261119.xlsx",
+        source_file: "SSK_water_meter_261221.xlsx",
       });
 
       for (const water_type of ["Water In", "Wastewater"]) {
@@ -444,7 +444,7 @@
       throw new Error(month + ": failed source-row/alarm reconciliation");
     }
     dataUpdates.push({
-      month, source_file: "SSK_water_meter_261119.xlsx",
+      month, source_file: "SSK_water_meter_261221.xlsx",
       source_sheet: "data-1789534994744", source_rows: readingCount,
       source_date_min: audit.source_date_min, source_date_max: audit.source_date_max,
       observed_days: audit.observed_days, is_partial_month: audit.is_partial_month,
@@ -470,5 +470,5 @@
   DATA.monthly_type = replace(DATA.monthly_type, monthlyTypes);
   DATA.point_detail = replace(DATA.point_detail, pointDetails);
   DATA.data_updates = replace(DATA.data_updates, dataUpdates).sort((a, b) => a.month.localeCompare(b.month));
-  DATA.date_max = "2026-11-19T18:51:31+07:00";
+  DATA.date_max = "2026-11-30T23:27:15+07:00";
 })();
