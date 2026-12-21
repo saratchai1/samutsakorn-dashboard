@@ -176,78 +176,6 @@ h3 {
   cursor: pointer;
 }
 
-.verdict-panel {
-  min-height: 138px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
-  gap: 20px;
-  align-items: center;
-  padding: 18px 20px;
-  margin-bottom: 12px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: var(--shadow);
-}
-
-.verdict-panel.ok {
-  border-left: 6px solid var(--green);
-}
-
-.verdict-panel.watch {
-  border-left: 6px solid var(--amber);
-}
-
-.verdict-panel.alert {
-  border-left: 6px solid var(--red);
-}
-
-#verdictCopy {
-  max-width: 780px;
-  margin-bottom: 0;
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-.verdict-meter {
-  display: grid;
-  place-items: center;
-}
-
-.verdict-meter svg {
-  width: 220px;
-  height: 120px;
-  max-width: 100%;
-}
-
-.gauge-track {
-  fill: none;
-  stroke: #e0eaef;
-  stroke-width: 18;
-  stroke-linecap: round;
-}
-
-.gauge-fill {
-  fill: none;
-  stroke: var(--teal);
-  stroke-width: 18;
-  stroke-linecap: round;
-  stroke-dasharray: 251;
-  stroke-dashoffset: 251;
-  transition: stroke-dashoffset 240ms ease;
-}
-
-#gaugeText {
-  font-size: 28px;
-  font-weight: 800;
-  fill: var(--ink);
-}
-
-.gauge-caption {
-  font-size: 12px;
-  fill: var(--muted);
-}
-
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -630,14 +558,6 @@ td {
 }
 
 @media (max-width: 900px) {
-  .verdict-panel {
-    grid-template-columns: 1fr;
-  }
-
-  .verdict-meter {
-    display: none;
-  }
-
   .insight-strip {
     max-height: 74px;
     overflow: auto;
@@ -689,8 +609,7 @@ td {
     font-size: 25px;
   }
 
-  .panel,
-  .verdict-panel {
+  .panel {
     padding: 15px;
   }
 }
