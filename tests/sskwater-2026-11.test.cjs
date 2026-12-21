@@ -52,7 +52,9 @@ test("new monthly volumes reconcile to source workbook with 45% VR Food estimate
     assert.equal(metadata.source_rows, exp.records);
     assert.equal(metadata.alarm_records, exp.alarms);
     assert.equal(metadata.is_partial_month, exp.partial);
-    assert.equal(metadata.source_file, "SSK_water_meter_261221.xlsx");
+    const expectedFile = month === "2026-11" ? "SSK_water_meter_261221.xlsx" : "SSK_water_meter_261119.xlsx";
+    assert.equal(metadata.source_file, expectedFile);
+    assert.ok(rows.every(row => row.source_file === expectedFile));
     assert.equal(metadata.unique_points, 13);
   }
 });
