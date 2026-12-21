@@ -1,6 +1,6 @@
-/* SSK water-meter update: source SSK_water_meter_261221.xlsx (2,166 selected records; 13 meters)
+/* SSK water-meter update: Sep–Oct unchanged from SSK_water_meter_261119.xlsx.
  * Maintains historical dashboard method: monthly volume = SUM(decode_usage).
- * Selected 2026-09-15 to 2026-11-30; Sep is partial. Excluded 578 December readings.
+ * Only November refreshed from SSK_water_meter_261221.xlsx (847 readings, 13 meters).
  * VR Food wastewater is an explicitly labelled 45% estimate; not observed.
  * Monthly alarms count readings with any decode_al_* flag, not unique incidents.
  * Device-to-factory mappings P2, P3 and P10 follow the previously verified dashboard.
@@ -365,6 +365,7 @@
   for (const month of UPDATED_MONTHS) {
     const pointEntries = Object.entries(SOURCE[month]);
     const audit = SOURCE_AUDIT[month];
+    const source_file = month === "2026-11" ? "SSK_water_meter_261221.xlsx" : "SSK_water_meter_261119.xlsx";
     if (pointEntries.length !== 13) throw new Error(month + ": expected 13 meters");
     const details = pointEntries.map(([point, [volume, records, alarms]]) => {
       const [factory, water_type, location, device_id] = POINT_META[point];
@@ -399,7 +400,7 @@
         points: factoryRows.filter((row) => !row.estimated).map((row) => row.point),
         wastewater_estimated: factory === "VR Food",
         is_partial_month: audit.is_partial_month,
-        source_file: "SSK_water_meter_261221.xlsx",
+        source_file,
       });
 
       for (const water_type of ["Water In", "Wastewater"]) {
@@ -444,7 +445,7 @@
       throw new Error(month + ": failed source-row/alarm reconciliation");
     }
     dataUpdates.push({
-      month, source_file: "SSK_water_meter_261221.xlsx",
+      month, source_file,
       source_sheet: "data-1789534994744", source_rows: readingCount,
       source_date_min: audit.source_date_min, source_date_max: audit.source_date_max,
       observed_days: audit.observed_days, is_partial_month: audit.is_partial_month,
