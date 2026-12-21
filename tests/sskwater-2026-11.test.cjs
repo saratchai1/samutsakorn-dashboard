@@ -18,7 +18,7 @@ const data = sandbox.window.EXECUTIVE_WATER_DATA;
 const expected = {
   "2026-09": { waterIn: 32323, wastewater: 7086.95, records: 448, alarms: 117, partial: true },
   "2026-10": { waterIn: 67726, wastewater: 11860.35, records: 871, alarms: 223, partial: false },
-  "2026-11": { waterIn: 42313, wastewater: 6686, records: 537, alarms: 130, partial: true },
+  "2026-11": { waterIn: 64525, wastewater: 9540, records: 847, alarms: 224, partial: false },
 };
 const total = (rows, key) => rows.reduce((sum, row) => sum + Number(row[key] || 0), 0);
 const closeTo = (actual, expectedValue) => assert.ok(Math.abs(actual - expectedValue) < 0.005,
@@ -52,7 +52,7 @@ test("new monthly volumes reconcile to source workbook with 45% VR Food estimate
     assert.equal(metadata.source_rows, exp.records);
     assert.equal(metadata.alarm_records, exp.alarms);
     assert.equal(metadata.is_partial_month, exp.partial);
-    assert.equal(metadata.source_file, "SSK_water_meter_261119.xlsx");
+    assert.equal(metadata.source_file, "SSK_water_meter_261221.xlsx");
     assert.equal(metadata.unique_points, 13);
   }
 });
@@ -72,6 +72,6 @@ test("previous July copy and August 45% estimate are preserved", () => {
   assert.ok(data.summary.some((r) => r.month === "2026-08"));
 });
 test("latest data timestamp is snapshot, not live feed", () => {
-  assert.equal(data.date_max, "2026-11-19T18:51:31+07:00");
+  assert.equal(data.date_max, "2026-11-30T23:27:15+07:00");
   assert.equal(data.months[data.months.length - 1], "2026-11");
 });
